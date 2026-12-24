@@ -11,6 +11,9 @@ const chatRoutes = require("./routes/chatRoutes");
 
 const app = express();
 
+// Behind Render's proxy, so rate limits see each visitor's own address.
+app.set("trust proxy", 1);
+
 app.use(cors());
 
 // Recordings are larger than other requests, so the AI routes read their own body.

@@ -10,7 +10,7 @@ SANSKRIT + HINDI + ENGLISH
 ====================================================
 
 Sanskrit:
-Already stored in MongoDB from your Chapter 2 seed.
+Read from seed/chapter2-sanskrit.json.
 
 This script:
 1. Finds all 72 Chapter 2 verses
@@ -327,6 +327,11 @@ const seedChapter2 = async () => {
     await mongoose.connect(process.env.MONGO_URI);
 
     console.log("MongoDB connected");
+
+    // Put the Sanskrit in first, so this also works on an empty database
+    for (const { verseNumber, sanskrit } of require("./seed/chapter2-sanskrit.json")) {
+      await Shloka.updateOne({ chapterNumber: 2, verseNumber }, { $set: { sanskrit } }, { upsert: true });
+    }
 
     // Get Chapter 2 verses already stored in MongoDB
     const verses = await Shloka.find({

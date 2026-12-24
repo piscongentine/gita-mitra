@@ -1,5 +1,7 @@
 node_modules
 .env
 .env.local
-data
+data/*
+# the verse search index is kept, so a deployed server can search without rebuilding it
+!data/verse-index.json
 .cache
