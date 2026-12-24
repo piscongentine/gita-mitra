@@ -1,3 +1,5 @@
+import Logo from "../components/Logo";
+import { API_URL } from "../config";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -29,7 +31,7 @@ function Register() {
 
     try {
       await axios.post(
-        "https://gita-mitra-backend.onrender.com/api/auth/register",
+        `${API_URL}/api/auth/register`,
         formData
       );
 
@@ -50,7 +52,7 @@ function Register() {
     <div className="auth-page">
       <div className="auth-card">
         <div className="auth-logo">
-          🕉️
+          <Logo size={104} />
         </div>
 
         <h1>Join GitaMitra</h1>

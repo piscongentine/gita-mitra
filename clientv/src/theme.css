@@ -1,0 +1,359 @@
+/* "Sacred Dawn": ivory, indigo, temple gold and saffron, drawn from the logo.
+   Loaded last; #root raises specificity above the page styles in index.css. */
+
+:root {
+  --ivory: #fbf6ec;
+  --paper: #fffdf8;
+  --sand: #f3e8d2;
+  --ink: #2b2056;
+  --muted: #625a7d;
+  --indigo: #5b41a8;
+  --gold: #b98d3e;
+  --gold-text: #8a6420;
+  --rust: #a8411b;
+  --saffron: #e8862c;
+  --line: rgba(185, 141, 62, 0.35);
+  color-scheme: light;
+}
+
+html, body { background: var(--ivory) !important; color: var(--ink); }
+body { overflow-x: clip; }
+#root { position: relative; }
+
+/* ---------- Page shells ---------- */
+#root :is(.home-page, .dashboard, .chapters-page, .chapter-details-page, .bookmarks-page,
+  .profile-page, .auth-page, .chapter-error-page, .chapter-loading,
+  .hero-section, .stats-section, .about-section, .wisdom-section, .features-section,
+  .quote-section, .chapters-header, .chapter-details-header, .bookmarks-header,
+  .profile-header, .shlokas-container, .dashboard-content, .chapters-container,
+  .bookmarks-container, .profile-container, .quick-section) {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* ---------- Navigation and footers ---------- */
+#root :is(.home-nav, .dashboard-nav, .chapters-nav, .chapter-navbar, .bookmarks-navbar, .profile-nav) {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(251, 246, 236, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+#root nav a { color: var(--ink); transition: color 0.2s; }
+#root nav a:hover { color: var(--rust); }
+#root :is(.logo, .logo span, .dashboard-logo, .chapters-logo, .chapter-logo, .bookmarks-logo, .profile-logo) {
+  color: var(--rust);
+  font-family: var(--font-heading);
+}
+#root :is(.logo, .dashboard-logo, .chapters-logo, .chapter-logo, .bookmarks-logo, .profile-logo) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+#root footer { background: var(--sand); border-top: 1px solid var(--line); }
+#root footer :is(h3, p, span, a) { color: var(--muted); }
+#root footer h3 { color: var(--rust); }
+
+/* ---------- Type ---------- */
+#root :is(h1, h2, h3, h4) { color: var(--ink); }
+#root :is(p, li, label) { color: var(--muted); }
+#root :is(.hero-small, .about-label, .chapter-label, .dashboard-section-label, .dashboard-small-title,
+  .chapter-small-title, .bookmarks-small-title, .profile-label, .kicker) {
+  color: var(--gold-text);
+  background: transparent;
+  letter-spacing: 0.16em;
+}
+#root :is(.chapter-sanskrit, h3[lang="sa"]) { color: var(--rust); }
+#root :is(.sanskrit-section p, .bookmark-sanskrit p, h2[lang="sa"]) { color: var(--indigo); }
+
+/* ---------- Cards ---------- */
+#root :is(.stat-card, .wisdom-card, .feature-card, .quote-card, .about-visual, .auth-card,
+  .chapter-card, .shloka-card, .bookmark-card, .profile-card, .profile-stat, .profile-action-card,
+  .dashboard-welcome, .dashboard-stat-card, .continue-section, .daily-wisdom, .quick-card,
+  .chapter-stats > *, .bookmarks-empty, .profile-info-item) {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: 0 18px 44px rgba(91, 65, 168, 0.08);
+}
+#root [data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform 0.18s ease-out, box-shadow 0.3s, border-color 0.3s;
+}
+#root [data-tilt]:hover {
+  --lift: -8px;
+  border-color: var(--gold);
+  box-shadow: 0 26px 54px rgba(185, 141, 62, 0.25);
+}
+
+/* Temple-arch chapter cards */
+#root .chapter-card {
+  padding-top: 40px;
+  border-radius: 50% 50% 20px 20px / 90px 90px 20px 20px;
+  text-align: center;
+}
+#root .chapter-card .chapter-number { margin-inline: auto; }
+
+/* Inner blocks of a verse or bookmark */
+#root :is(.sanskrit-section, .meaning-section, .explanation-section, .bookmark-sanskrit,
+  .bookmark-meaning, .bookmark-explanation) {
+  background: var(--ivory);
+  border-color: var(--line);
+}
+#root :is(.sanskrit-section, .bookmark-sanskrit) {
+  background: radial-gradient(ellipse at top, #fbedc9, var(--ivory) 75%);
+  border-left-color: var(--gold);
+}
+#root :is(.meaning-section, .explanation-section, .bookmark-meaning, .bookmark-explanation) h4 { color: var(--rust); }
+
+/* ---------- Buttons and badges ---------- */
+#root :is(.primary-button, .auth-button, .dashboard-primary-button, .continue-section a,
+  .dashboard-nav button, .profile-logout) {
+  background: linear-gradient(120deg, var(--rust), var(--saffron));
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(168, 65, 27, 0.25);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+#root :is(.primary-button, .auth-button, .dashboard-primary-button):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(168, 65, 27, 0.34);
+}
+#root :is(.secondary-button, .bookmark-button, .clear-bookmarks, .remove-bookmark) {
+  background: var(--paper);
+  border: 1px solid var(--gold);
+  color: var(--ink);
+}
+#root .secondary-button { border-radius: 999px; }
+#root :is(.verse-number, .shlokas-heading span, .chapters-title > span, .bookmark-verse) {
+  background: #f8ecce;
+  color: var(--gold-text);
+}
+#root :is(.chapter-number, .chapter-big-number, .profile-avatar) {
+  background: radial-gradient(circle at 30% 25%, #f3d58c, var(--gold) 50%, #8a6524);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(185, 141, 62, 0.4);
+}
+#root :is(.read-link, .auth-footer a, .chapter-footer a, .quick-arrow) { color: var(--rust); }
+#root :is(.stat-card h3, .dashboard-stat-card h3, .dashboard-stat-card h2, .profile-stat h3) { color: var(--indigo); }
+#root .chapter-footer { background: transparent; border-color: var(--line); color: var(--muted); }
+
+/* ---------- Forms ---------- */
+#root :is(input, textarea, select) {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+#root :is(input, textarea, select):focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(185, 141, 62, 0.2);
+}
+#root .auth-logo { display: flex; justify-content: center; width: auto; height: auto; background: none; }
+
+/* ---------- Logo panel ---------- */
+#root .about-visual { height: auto; min-height: 0; padding: 40px 20px; display: grid; place-items: center; overflow: hidden; }
+#root .about-visual-content { display: grid; place-items: center; width: auto; height: auto; min-height: 0; margin: 0; background: none; animation: none; }
+#root .about-visual-content .gm-logo { --size: min(300px, 60vw) !important; }
+#root .about-visual::before, #root .about-visual::after { display: none; }
+#root :is(.quote-symbol, .dashboard-om, .daily-symbol, .continue-symbol, .chapter-om) { color: var(--gold); background: transparent; }
+
+/* ---------- Home hero ---------- */
+#root .hero-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 4vw;
+  min-height: 86vh;
+  padding: 60px 5vw 70px;
+  text-align: left;
+  isolation: isolate;
+  overflow: hidden;
+}
+#root .hero-content { margin: 0; max-width: 620px; }
+#root .hero-content h1 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1.12; }
+#root .hero-content h1 em { display: block; color: var(--rust); }
+#root .hero-buttons { justify-content: flex-start; }
+.rays {
+  position: absolute;
+  z-index: -1;
+  top: -55vmax;
+  right: -35vmax;
+  width: 110vmax;
+  height: 110vmax;
+  background: repeating-conic-gradient(rgba(232, 134, 44, 0.11) 0 5deg, transparent 5deg 15deg);
+  mask: radial-gradient(circle, #000 0, transparent 65%);
+  animation: dawn-turn 90s linear infinite;
+  pointer-events: none;
+}
+.arch {
+  position: relative;
+  padding: 12px;
+  border-radius: 999px 999px 24px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 90px rgba(91, 65, 168, 0.18);
+}
+.arch::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--gold); border-radius: inherit; pointer-events: none; }
+.arch-window { overflow: hidden; border-radius: 999px 999px 16px 16px; }
+.arch-hero .arch-window { aspect-ratio: 5 / 5.2; }
+.arch-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  animation: dawn-drift 20s ease-in-out infinite alternate;
+}
+
+/* ---------- New home sections ---------- */
+.dawn-block { padding: 80px 5vw; text-align: center; }
+#root .dawn-block h2 { font-size: clamp(30px, 3.6vw, 46px); margin: 14px 0; }
+.divider { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--gold); font-size: 22px; }
+.divider::before, .divider::after { content: ""; width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+.verse-panel {
+  max-width: 820px;
+  margin: 28px auto 0;
+  padding: 44px 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 30px 70px rgba(91, 65, 168, 0.1);
+}
+#root .verse-panel .verse-text { font-family: var(--font-sanskrit); font-size: clamp(22px, 2.6vw, 32px); line-height: 2; color: var(--indigo); margin-bottom: 18px; }
+.verse-text span { display: inline-block; opacity: 0; }
+.verse-text.show span { animation: dawn-word 0.9s forwards; }
+
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 28px 0; }
+#root .chip {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#root .chip:hover, #root .chip[aria-pressed="true"] { background: var(--indigo); color: #fff; transform: translateY(-3px); }
+.answer { max-width: 640px; margin: 0 auto; min-height: 110px; font: italic 20px/1.6 var(--font-heading); }
+.answer p { animation: dawn-word 0.5s both; }
+.answer a { display: inline-block; margin-top: 10px; font: 600 13px var(--font-body); font-style: normal; color: var(--gold-text); }
+
+.vishwa {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 6vw;
+  align-items: center;
+  padding: 80px 8vw;
+  background: linear-gradient(180deg, var(--sand), var(--ivory));
+}
+.vishwa .arch { width: 100%; max-width: 380px; justify-self: center; }
+.vishwa img { display: block; width: 100%; transition: scale 1.2s; }
+.vishwa .arch:hover img { scale: 1.06; }
+#root .vishwa h2 { font-size: clamp(30px, 3.6vw, 46px); margin: 14px 0; }
+#root .vishwa .verse-line { font-family: var(--font-sanskrit); font-size: 24px; line-height: 1.9; color: var(--indigo); margin: 18px 0; }
+.vishwa .primary-button { display: inline-block; margin-top: 24px; }
+
+/* ---------- Falling marigold petals ---------- */
+.petals { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 40; }
+.petals i {
+  position: absolute;
+  top: -20px;
+  width: 11px;
+  height: 15px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #ffc24d, #e8662c);
+  opacity: 0.45;
+  animation: dawn-fall linear infinite;
+}
+
+/* ---------- Motion ---------- */
+@keyframes dawn-turn { to { rotate: 360deg; } }
+@keyframes dawn-drift { from { transform: scale(1.02); } to { transform: scale(1.12) translateX(-2%); } }
+@keyframes dawn-fall { to { translate: 90px 110vh; rotate: 540deg; } }
+@keyframes dawn-word { from { opacity: 0; filter: blur(8px); translate: 0 12px; } to { opacity: 1; filter: none; translate: 0 0; } }
+@keyframes dawn-rise { from { opacity: 0; translate: 0 50px; } }
+
+@supports (animation-timeline: view()) {
+  #root :is(.stat-card, .wisdom-card, .feature-card, .quote-card, .chapter-card, .shloka-card,
+    .bookmark-card, .quick-card, .dawn-block, .vishwa) {
+    animation: dawn-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--ivory) !important; }
+::-webkit-scrollbar-thumb { background: var(--gold) !important; border-radius: 10px; }
+
+@media (max-width: 860px) {
+  #root .hero-section, .vishwa { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root *, #root *::before, #root *::after { animation: none !important; transition: none !important; }
+  .verse-text span { opacity: 1; }
+  .petals { display: none; }
+}
+
+/* Chapter arches sit in columns so each one stays tall */
+#root .chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 26px;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+#root .chapter-card { margin: 0; border-radius: 140px 140px 20px 20px; padding-inline: 24px; }
+
+/* ---------- Line icons ---------- */
+#root .ic { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.18em; stroke-width: 1.7; }
+#root :is(.stat-icon, .wisdom-card span, .feature-card span, .dashboard-stat-card > div:first-child,
+  .profile-stat > span, .bookmarks-icon, .quick-icon, .no-shlokas > div) .ic,
+#root :is(.stat-icon, .bookmarks-icon) > .ic {
+  width: 30px;
+  height: 30px;
+  color: var(--gold);
+  stroke-width: 1.4;
+}
+#root .bookmarks-icon { background: radial-gradient(circle, #fff6dd, #f3e2b4); }
+#root :is(.primary-button, .dashboard-primary-button) .ic { margin-inline: 2px; }
+#root .shlokas-container { max-width: 1180px; margin-inline: auto; }
+
+/* ---------- Paintings, never cropped ---------- */
+.arch-hero { border-radius: 46% 46% 24px 24px / 34% 34% 24px 24px; }
+#root .arch-hero .arch-window { aspect-ratio: 1344 / 756; border-radius: 46% 46% 16px 16px / 34% 34% 16px 16px; }
+#root .arch-hero img { object-fit: contain; animation: none; }
+#root .hero-section { grid-template-columns: 1fr 1.35fr; }
+
+.art { max-width: 1100px; margin: 24px auto; padding: 10px; background: var(--paper); border: 1px solid var(--gold); border-radius: 22px; box-shadow: 0 30px 70px rgba(91, 65, 20, 0.18); }
+.art img { display: block; width: 100%; height: auto; border-radius: 14px; }
+#root .art figcaption { padding: 14px 8px 4px; font: italic 17px var(--font-heading); color: var(--muted); text-align: center; }
+#root .continue-art { width: min(360px, 100%); height: auto; border-radius: 16px; border: 1px solid var(--gold); }
+
+.murti { position: relative; justify-self: center; width: min(420px, 100%); isolation: isolate; }
+.murti::before { content: ""; position: absolute; z-index: -1; inset: 0 4% 8%; border-radius: 999px 999px 24px 24px; border: 1px solid var(--gold); background: radial-gradient(circle at 50% 30%, #ffe9b0, #fbf2dc 45%, transparent 75%); }
+.murti img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 24px rgba(80, 50, 10, 0.3)); animation: murti-float 7s ease-in-out infinite; }
+@keyframes murti-float { 50% { translate: 0 -10px; } }
+
+/* ---------- Verse search ---------- */
+.seek { display: flex; align-items: center; gap: 8px; max-width: 620px; margin: 0 auto 24px; padding: 6px 6px 6px 18px; background: var(--paper); border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); }
+#root .seek input { flex: 1; min-width: 0; margin: 0; padding: 10px 0; border: 0; background: transparent; box-shadow: none; color: var(--ink); }
+#root .seek button { display: grid; place-items: center; flex: none; width: 42px; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--ivory); color: var(--ink); cursor: pointer; }
+#root .seek .seek-go { background: var(--indigo); color: #fff; }
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; max-width: 980px; margin: 0 auto; text-align: left; }
+#root .answer-card { display: block; padding: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; color: var(--ink); text-decoration: none; line-height: 1.65; transition: translate 0.3s, border-color 0.3s; }
+#root .answer-card:hover { translate: 0 -5px; border-color: var(--gold); }
+.answer-card span { display: block; margin-bottom: 8px; font: 600 12px var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-text); }
+.spin { animation: dawn-turn 1s linear infinite; }
+/* the whole chariot painting stays visible, corners included */
+#root .arch-hero, #root .arch-hero .arch-window { border-radius: 26px; }
+#root .arch-hero .arch-window { border-radius: 18px; }

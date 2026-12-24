@@ -1,4 +1,9 @@
+import Art from "../components/Art";
+import { ArrowRight, BookOpen, Flower2, Heart, Leaf, LibraryBig, Lightbulb, Search, Sparkles, Star, Sunrise } from "lucide-react";
+import Logo from "../components/Logo";
 import { Link } from "react-router-dom";
+import TodayVerse from "../components/TodayVerse";
+import HeartVerse from "../components/HeartVerse";
 
 function Home() {
   const token = localStorage.getItem("token");
@@ -10,7 +15,7 @@ function Home() {
       <nav className="home-nav">
 
         <Link to="/" className="logo">
-          <span className="logo-icon">ॐ</span>
+          <Logo />
           <span>GitaMitra</span>
         </Link>
 
@@ -34,15 +39,17 @@ function Home() {
       {/* ================= HERO ================= */}
       <section className="hero-section">
 
+        <div className="rays" aria-hidden="true" />
+
         <div className="hero-content">
 
           <p className="hero-small">
-            🪷 Discover the timeless wisdom
+            Shrimad Bhagavad Gita
           </p>
 
           <h1>
-            Bhagavad Gita
-            <span>Wisdom for Every Journey</span>
+            Still the mind.
+            <em>Find your dharma.</em>
           </h1>
 
           <p className="hero-description">
@@ -57,7 +64,7 @@ function Home() {
               to="/chapters"
               className="primary-button"
             >
-              📖 Explore Gita
+              <BookOpen className="ic" /> Explore Gita
             </Link>
 
             {!token && (
@@ -65,7 +72,7 @@ function Home() {
                 to="/register"
                 className="secondary-button"
               >
-                🌸 Start Your Journey
+                <Flower2 className="ic" /> Start Your Journey
               </Link>
             )}
 
@@ -74,9 +81,16 @@ function Home() {
         </div>
 
 
-        {/* Hero Symbol */}
-        <div className="hero-symbol">
-          ॐ
+        {/* Krishna and Arjuna in a temple arch */}
+        <div className="arch arch-hero">
+          <div className="arch-window">
+            <img
+              src="/art/kurukshetra.webp"
+              alt="Krishna drives Arjuna's chariot onto the field of Kurukshetra at dawn"
+              width="1344"
+              height="756"
+            />
+          </div>
         </div>
 
       </section>
@@ -88,7 +102,7 @@ function Home() {
         <div className="stats-grid">
 
           <div className="stat-card">
-            <span className="stat-icon">📚</span>
+            <span className="stat-icon"><LibraryBig className="ic" /></span>
 
             <h3>18</h3>
 
@@ -97,7 +111,7 @@ function Home() {
 
 
           <div className="stat-card">
-            <span className="stat-icon">🕉️</span>
+            <span className="stat-icon"><Sparkles className="ic" /></span>
 
             <h3>701</h3>
 
@@ -106,7 +120,7 @@ function Home() {
 
 
           <div className="stat-card">
-            <span className="stat-icon">🌿</span>
+            <span className="stat-icon"><Leaf className="ic" /></span>
 
             <h3>∞</h3>
 
@@ -118,7 +132,11 @@ function Home() {
       </section>
 
 
-      {/* ================= ABOUT GITA ================= */}
+      <TodayVerse />
+      <HeartVerse />
+
+
+{/* ================= ABOUT GITA ================= */}
       <section className="about-section">
 
         <div className="about-container">
@@ -161,7 +179,7 @@ function Home() {
               to="/chapters"
               className="primary-button"
             >
-              Explore 18 Chapters →
+              Explore 18 Chapters <ArrowRight className="ic" />
             </Link>
 
           </div>
@@ -170,7 +188,7 @@ function Home() {
           <div className="about-visual">
 
             <div className="about-visual-content">
-              ॐ
+              <Logo size={300} />
             </div>
 
           </div>
@@ -179,6 +197,42 @@ function Home() {
 
       </section>
 
+
+      {/* ================= VISHWAROOP ================= */}
+      <section className="vishwa">
+        <div className="murti">
+          <div>
+            <img
+              src="/art/krishna.webp"
+              alt="Krishna in his fierce form, holding the Sudarshana chakra"
+              loading="lazy"
+              width="440"
+              height="701"
+            />
+          </div>
+        </div>
+        <div>
+          <span className="kicker">Chapter 11 · Vishwaroop Darshan</span>
+          <h2>The vision of the universal form</h2>
+          <p className="verse-line" lang="sa">कालोऽस्मि लोकक्षयकृत्प्रवृद्धो</p>
+          <p>
+            "I am Time, the mighty destroyer of worlds." Arjuna asks to see Krishna as he
+            truly is, and is given the eyes to behold it.
+          </p>
+          <Link to="/chapters/11" className="primary-button">
+            Read chapter 11 <ArrowRight className="ic" />
+          </Link>
+        </div>
+      </section>
+
+
+      <section className="dawn-block">
+        <Art
+          name="counsel"
+          alt="Arjuna bows his head in sorrow as Krishna turns to counsel him"
+          caption="In the middle of the battlefield, the teaching begins."
+        />
+      </section>
 
       {/* ================= WISDOM SECTION ================= */}
       <section className="wisdom-section">
@@ -197,7 +251,7 @@ function Home() {
 
           <div className="wisdom-card">
 
-            <span>🧘</span>
+            <span><Sunrise className="ic" /></span>
 
             <h3>
               Find Inner Peace
@@ -213,7 +267,7 @@ function Home() {
 
           <div className="wisdom-card">
 
-            <span>💡</span>
+            <span><Lightbulb className="ic" /></span>
 
             <h3>
               Gain Clarity
@@ -229,7 +283,7 @@ function Home() {
 
           <div className="wisdom-card">
 
-            <span>❤️</span>
+            <span><Heart className="ic" /></span>
 
             <h3>
               Practice Devotion
@@ -264,7 +318,7 @@ function Home() {
 
           <div className="feature-card">
 
-            <span>📖</span>
+            <span><BookOpen className="ic" /></span>
 
             <h3>
               Read Shlokas
@@ -280,7 +334,7 @@ function Home() {
 
           <div className="feature-card">
 
-            <span>🔍</span>
+            <span><Search className="ic" /></span>
 
             <h3>
               Understand Meaning
@@ -296,7 +350,7 @@ function Home() {
 
           <div className="feature-card">
 
-            <span>⭐</span>
+            <span><Star className="ic" /></span>
 
             <h3>
               Save Favorites
@@ -320,7 +374,7 @@ function Home() {
         <div className="quote-card">
 
           <div className="quote-symbol">
-            ॐ
+            <Logo size={72} />
           </div>
 
           <h2>
@@ -355,7 +409,7 @@ function Home() {
           to="/chapters"
           className="primary-button"
         >
-          📚 Explore All Chapters
+          <LibraryBig className="ic" /> Explore All Chapters
         </Link>
 
       </section>
@@ -365,7 +419,7 @@ function Home() {
       <footer className="home-footer">
 
         <h3>
-          🕉️ GitaMitra
+          <Logo size={30} /> GitaMitra
         </h3>
 
         <p>
@@ -374,7 +428,7 @@ function Home() {
         </p>
 
         <p>
-          © 2026 GitaMitra. Built with devotion 🙏
+          © 2026 GitaMitra. Built with devotion
         </p>
 
       </footer>

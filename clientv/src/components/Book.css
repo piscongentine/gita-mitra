@@ -1,0 +1,89 @@
+.book { max-width: 1140px; margin: 0 auto; text-align: center; }
+.book-shelf { padding: 6px 0 22px; filter: drop-shadow(0 30px 40px rgba(91, 65, 20, 0.28)); }
+
+.leaf {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(ellipse at 80% 90%, rgba(185, 141, 62, 0.18), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(120, 85, 30, 0.025) 0 1px, transparent 1px 4px),
+    #f9efd8;
+  color: #2b2056;
+  text-align: center;
+}
+/* shading where the pages meet the spine */
+.leaf.--left { box-shadow: inset -26px 0 34px -20px rgba(80, 50, 10, 0.45); }
+.leaf.--right { box-shadow: inset 26px 0 34px -20px rgba(80, 50, 10, 0.45); }
+
+.leaf-body {
+  position: absolute;
+  inset: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 20px;
+  overflow-y: auto;
+  border: 1px solid #b98d3e;
+  outline: 3px double rgba(185, 141, 62, 0.55);
+  outline-offset: -7px;
+  scrollbar-width: thin;
+}
+.leaf-body > * { flex-shrink: 0; max-width: 100%; }
+/* centre short pages without cutting off the top of long ones */
+.leaf-body > :first-child { margin-top: auto; }
+.leaf-body > :last-child { margin-bottom: auto; }
+
+.leaf-cover { background: linear-gradient(135deg, #3a2a72, #241a4d 60%, #3a2a72); color: #f6dfa4; }
+.leaf-cover .leaf-body { border-color: #d9b45c; outline-color: rgba(217, 180, 92, 0.6); }
+#root .leaf-cover :is(h2, h3, p, strong) { color: #f6dfa4; }
+.leaf-cover img.cover-art { width: 100%; height: auto; border-radius: 90px 90px 10px 10px; border: 1px solid #d9b45c; }
+
+#root .leaf h2 { font-size: 26px; }
+#root .leaf p { line-height: 1.75; font-size: 15px; margin: 0; }
+#root .leaf .shloka { font-family: var(--font-sanskrit); font-size: 21px; line-height: 2.1; color: #5a2a0c; white-space: pre-line; }
+.leaf .verse-mark { font: 600 12px var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: #8a6420; }
+.leaf .ornament { color: #b98d3e; letter-spacing: 0.5em; }
+#root .leaf h4 { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #a8411b; }
+
+.tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#root .tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #b98d3e;
+  border-radius: 999px;
+  background: #fffaf0;
+  color: #2b2056;
+  font: 500 13px var(--font-body);
+  cursor: pointer;
+}
+#root .tool:hover, #root .tool.playing, #root .tool.recording, #root .tool.saved { background: #2b2056; color: #fff; }
+.tool > *, .book-controls button > * { pointer-events: none; }
+.tool.loading .ic, .tool.checking .ic { animation: tool-spin 1s linear infinite; }
+@keyframes tool-spin { to { rotate: 360deg; } }
+
+#root .recite-result { margin-top: 10px; font-size: 13px; }
+.recite-result span { display: block; font-family: var(--font-sanskrit); }
+#root .related ul { list-style: none; margin: 10px 0 0; padding: 0; text-align: left; font-size: 13px; }
+#root .related li { margin-bottom: 8px; line-height: 1.5; }
+.related a { color: #a8411b; font-weight: 600; }
+
+.book-controls { display: flex; align-items: center; justify-content: center; gap: 18px; color: var(--muted); }
+#root .book-controls button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+#root .book-hint { font-size: 13px; margin-top: 10px; }
+#root .leaf-cover .leaf-body .shloka { color: #f6dfa4; }
+#root .leaf-cover img.cover-art { border-radius: 10px; }
+/* keep the whole book and its controls on screen */
+#root .book { max-width: min(1140px, max(620px, calc((100vh - 190px) * 1.45))); }

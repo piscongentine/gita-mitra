@@ -1,3 +1,8 @@
+import HeartVerse from "../components/HeartVerse";
+import Art from "../components/Art";
+import { ArrowRight, BookOpen } from "lucide-react";
+import Logo from "../components/Logo";
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -12,7 +17,7 @@ const Chapters = () => {
       setError("");
 
       const response = await fetch(
-       "https://gita-mitra-backend.onrender.com/api/chapters"
+       `${API_URL}/api/chapters`
       );
 
       if (!response.ok) {
@@ -42,7 +47,7 @@ const Chapters = () => {
       <nav className="chapters-nav">
 
         <Link to="/" className="chapters-logo">
-          🕉️ GitaMitra
+          <Logo /> GitaMitra
         </Link>
 
         <div className="chapters-nav-links">
@@ -69,10 +74,10 @@ const Chapters = () => {
       <section className="chapters-header">
 
         <div className="chapter-om">
-          ॐ
+          <Logo size={72} />
         </div>
 
-        <p className="chapter-small-title">
+        <p lang="sa" className="chapter-small-title">
           श्रीमद्भगवद्गीता
         </p>
 
@@ -149,6 +154,9 @@ const Chapters = () => {
         )}
 
 
+        <Art name="flute" alt="Krishna playing the flute under a banyan beside the river" />
+        <HeartVerse />
+
         {/* CHAPTER GRID */}
 
         {!loading && !error && (
@@ -182,7 +190,7 @@ const Chapters = () => {
                     {chapter.name}
                   </h3>
 
-                  <p className="chapter-sanskrit">
+                  <p lang="sa" className="chapter-sanskrit">
                     {chapter.sanskritName}
                   </p>
 
@@ -196,11 +204,11 @@ const Chapters = () => {
                   <div className="chapter-footer">
 
                     <span>
-                      📖 {chapter.totalVerses} Verses
+                      <BookOpen className="ic" /> {chapter.totalVerses} Verses
                     </span>
 
                     <span className="read-link">
-                      Read →
+                      Read <ArrowRight className="ic" />
                     </span>
 
                   </div>
@@ -223,7 +231,7 @@ const Chapters = () => {
       <footer className="chapters-footer">
 
         <h3>
-          🕉️ GitaMitra
+          <Logo size={30} /> GitaMitra
         </h3>
 
         <p>

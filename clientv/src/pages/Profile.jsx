@@ -1,3 +1,5 @@
+import { ArrowRight, BookOpen, Flower2, Heart, LibraryBig, UserRound } from "lucide-react";
+import Logo from "../components/Logo";
 import { Link, useNavigate } from "react-router-dom";
 
 function Profile() {
@@ -25,7 +27,7 @@ function Profile() {
       <nav className="profile-nav">
 
         <Link to="/" className="profile-logo">
-          <span>ॐ</span>
+          <Logo />
           GitaMitra
         </Link>
 
@@ -55,7 +57,7 @@ function Profile() {
             </p>
 
             <h1>
-              {user?.name || "Seeker"} 🙏
+              {user?.name || "Seeker"}
             </h1>
 
             <p>
@@ -70,7 +72,7 @@ function Profile() {
         <section className="profile-card">
 
           <div className="profile-card-title">
-            <span>👤</span>
+            <span><UserRound className="ic" /></span>
             <h2>Account Information</h2>
           </div>
 
@@ -99,26 +101,26 @@ function Profile() {
         <section className="profile-card">
 
           <div className="profile-card-title">
-            <span>🪷</span>
+            <span><Flower2 className="ic" /></span>
             <h2>My Gita Journey</h2>
           </div>
 
           <div className="profile-stats">
 
             <div className="profile-stat">
-              <span>📚</span>
+              <span><LibraryBig className="ic" /></span>
               <h3>18</h3>
               <p>Chapters</p>
             </div>
 
             <div className="profile-stat">
-              <span>📖</span>
+              <span><BookOpen className="ic" /></span>
               <h3>701</h3>
               <p>Shlokas</p>
             </div>
 
             <div className="profile-stat">
-              <span>❤️</span>
+              <span><Heart className="ic" /></span>
               <h3>{bookmarks.length}</h3>
               <p>Bookmarks</p>
             </div>
@@ -135,7 +137,7 @@ function Profile() {
             to="/bookmarks"
             className="profile-action-card"
           >
-            <span>❤️</span>
+            <span><Heart className="ic" /></span>
 
             <div>
               <h3>My Bookmarks</h3>
@@ -144,7 +146,7 @@ function Profile() {
               </p>
             </div>
 
-            <strong>→</strong>
+            <strong><ArrowRight className="ic" /></strong>
           </Link>
 
 
@@ -152,7 +154,7 @@ function Profile() {
             to="/chapters"
             className="profile-action-card"
           >
-            <span>📚</span>
+            <span><LibraryBig className="ic" /></span>
 
             <div>
               <h3>Explore Chapters</h3>
@@ -161,7 +163,7 @@ function Profile() {
               </p>
             </div>
 
-            <strong>→</strong>
+            <strong><ArrowRight className="ic" /></strong>
           </Link>
 
         </section>
@@ -181,7 +183,7 @@ function Profile() {
       {/* ================= FOOTER ================= */}
       <footer className="profile-footer">
 
-        <h3>🕉️ GitaMitra</h3>
+        <h3><Logo size={30} /> GitaMitra</h3>
 
         <p>
           Discover wisdom. Find peace. Live with purpose.

@@ -1,3 +1,5 @@
+import Logo from "../components/Logo";
+import { API_URL } from "../config";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -28,7 +30,7 @@ function Login() {
 
     try {
       const response = await axios.post(
-        "https://gita-mitra-backend.onrender.com/api/auth/login",
+        `${API_URL}/api/auth/login`,
         formData
       );
 
@@ -57,7 +59,7 @@ function Login() {
     <div className="auth-page">
       <div className="auth-card">
         <div className="auth-logo">
-          🕉️
+          <Logo size={104} />
         </div>
 
         <h1>Welcome Back</h1>

@@ -1,3 +1,6 @@
+import Suggested from "../components/Suggested";
+import { ArrowRight, BookOpen, Globe, Heart, Languages, LibraryBig, Lightbulb, Star, Trash2 } from "lucide-react";
+import Logo from "../components/Logo";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -47,7 +50,7 @@ function Bookmarks() {
       <nav className="bookmarks-navbar">
 
         <Link to="/" className="bookmarks-logo">
-          <span>ॐ</span>
+          <Logo />
           GitaMitra
         </Link>
 
@@ -71,7 +74,7 @@ function Bookmarks() {
       <header className="bookmarks-header">
 
         <div className="bookmarks-icon">
-          ⭐
+          <Star className="ic" />
         </div>
 
         <p className="bookmarks-small-title">
@@ -108,7 +111,7 @@ function Bookmarks() {
               className="clear-bookmarks"
               onClick={clearAllBookmarks}
             >
-              🗑 Clear All
+              <Trash2 className="ic" /> Clear All
             </button>
           )}
 
@@ -122,7 +125,7 @@ function Bookmarks() {
           <div className="bookmarks-empty">
 
             <div className="empty-icon">
-              📖
+              <BookOpen className="ic" />
             </div>
 
             <h2>
@@ -139,7 +142,7 @@ function Bookmarks() {
               to="/chapters"
               className="primary-button"
             >
-              📚 Explore Chapters
+              <LibraryBig className="ic" /> Explore Chapters
             </Link>
 
           </div>
@@ -174,7 +177,7 @@ function Bookmarks() {
                     }
                     title="Remove bookmark"
                   >
-                    ♥
+                    <Heart className="ic" />
                   </button>
 
                 </div>
@@ -201,7 +204,7 @@ function Bookmarks() {
                   <div className="bookmark-meaning">
 
                     <h4>
-                      🇮🇳 Hindi Meaning
+                      <Languages className="ic" /> Hindi Meaning
                     </h4>
 
                     <p>
@@ -218,7 +221,7 @@ function Bookmarks() {
                   <div className="bookmark-meaning">
 
                     <h4>
-                      🌍 English Meaning
+                      <Globe className="ic" /> English Meaning
                     </h4>
 
                     <p>
@@ -235,7 +238,7 @@ function Bookmarks() {
                   <div className="bookmark-explanation">
 
                     <h4>
-                      💡 Explanation
+                      <Lightbulb className="ic" /> Explanation
                     </h4>
 
                     <p>
@@ -253,7 +256,7 @@ function Bookmarks() {
                   <Link
                     to={`/chapters/${bookmark.chapterNumber}`}
                   >
-                    Read Chapter →
+                    Read Chapter <ArrowRight className="ic" />
                   </Link>
 
                 </div>
@@ -266,6 +269,8 @@ function Bookmarks() {
 
         )}
 
+        <Suggested bookmarks={bookmarks} />
+
       </main>
 
 
@@ -274,7 +279,7 @@ function Bookmarks() {
       <footer className="bookmarks-footer">
 
         <h3>
-          🕉️ GitaMitra
+          <Logo size={30} /> GitaMitra
         </h3>
 
         <p>
@@ -282,7 +287,7 @@ function Bookmarks() {
         </p>
 
         <p>
-          © 2026 GitaMitra. Built with devotion 🙏
+          © 2026 GitaMitra. Built with devotion
         </p>
 
       </footer>

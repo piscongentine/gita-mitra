@@ -1,3 +1,5 @@
+import { ArrowRight, BookOpen, Flower2, Heart, LibraryBig, UserRound } from "lucide-react";
+import Logo from "../components/Logo";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -46,7 +48,7 @@ function Dashboard() {
           to="/"
           className="dashboard-logo"
         >
-          <span>ॐ</span>
+          <Logo />
           GitaMitra
         </Link>
 
@@ -61,7 +63,7 @@ function Dashboard() {
           </Link>
 
           <Link to="/bookmarks">
-            ❤️ Bookmarks
+            <Heart className="ic" /> Bookmarks
           </Link>
 
           <button onClick={handleLogout}>
@@ -84,12 +86,12 @@ function Dashboard() {
           <div>
 
             <p className="dashboard-small-title">
-              🪷 YOUR SPIRITUAL JOURNEY
+              <Flower2 className="ic" /> YOUR SPIRITUAL JOURNEY
             </p>
 
             <h1>
               Namaste,{" "}
-              {user?.name || "Seeker"} 🙏
+              {user?.name || "Seeker"}
             </h1>
 
             <p>
@@ -101,7 +103,7 @@ function Dashboard() {
           </div>
 
           <div className="dashboard-om">
-            ॐ
+            <Logo size={72} />
           </div>
 
         </section>
@@ -116,7 +118,7 @@ function Dashboard() {
           <div className="dashboard-stat-card">
 
             <div className="dashboard-stat-icon">
-              📚
+              <LibraryBig className="ic" />
             </div>
 
             <div>
@@ -132,7 +134,7 @@ function Dashboard() {
           <div className="dashboard-stat-card">
 
             <div className="dashboard-stat-icon">
-              📖
+              <BookOpen className="ic" />
             </div>
 
             <div>
@@ -148,7 +150,7 @@ function Dashboard() {
           <div className="dashboard-stat-card">
 
             <div className="dashboard-stat-icon">
-              ❤️
+              <Heart className="ic" />
             </div>
 
             <div>
@@ -185,14 +187,12 @@ function Dashboard() {
               to="/chapters"
               className="dashboard-primary-button"
             >
-              📖 Explore Chapters →
+              <BookOpen className="ic" /> Explore Chapters <ArrowRight className="ic" />
             </Link>
 
           </div>
 
-          <div className="continue-symbol">
-            🕉️
-          </div>
+          <img className="continue-art" src="/art/manuscript.webp" alt="An open manuscript beside a lit lamp" width="1344" height="756" />
 
         </section>
 
@@ -229,7 +229,7 @@ function Dashboard() {
             >
 
               <span className="quick-icon">
-                📚
+                <LibraryBig className="ic" />
               </span>
 
               <h3>
@@ -242,7 +242,7 @@ function Dashboard() {
               </p>
 
               <span className="quick-arrow">
-                →
+                <ArrowRight className="ic" />
               </span>
 
             </Link>
@@ -256,7 +256,7 @@ function Dashboard() {
             >
 
               <span className="quick-icon">
-                ❤️
+                <Heart className="ic" />
               </span>
 
               <h3>
@@ -269,7 +269,7 @@ function Dashboard() {
               </p>
 
               <span className="quick-arrow">
-                →
+                <ArrowRight className="ic" />
               </span>
 
             </Link>
@@ -283,7 +283,7 @@ function Dashboard() {
             >
 
               <span className="quick-icon">
-                🪷
+                <Flower2 className="ic" />
               </span>
 
               <h3>
@@ -296,7 +296,7 @@ function Dashboard() {
               </p>
 
               <span className="quick-arrow">
-                →
+                <ArrowRight className="ic" />
               </span>
 
             </Link>
@@ -311,7 +311,7 @@ function Dashboard() {
             >
 
               <span className="quick-icon">
-                👤
+                <UserRound className="ic" />
               </span>
 
               <h3>
@@ -324,7 +324,7 @@ function Dashboard() {
               </p>
 
               <span className="quick-arrow">
-                →
+                <ArrowRight className="ic" />
               </span>
 
             </div>
@@ -340,7 +340,7 @@ function Dashboard() {
         <section className="daily-wisdom">
 
           <div className="daily-symbol">
-            ॐ
+            <Logo size={72} />
           </div>
 
           <div>
@@ -349,7 +349,7 @@ function Dashboard() {
               DAILY WISDOM
             </p>
 
-            <h2>
+            <h2 lang="sa">
               कर्मण्येवाधिकारस्ते मा फलेषु कदाचन
             </h2>
 
@@ -375,7 +375,7 @@ function Dashboard() {
       <footer className="dashboard-footer">
 
         <h3>
-          🕉️ GitaMitra
+          <Logo size={30} /> GitaMitra
         </h3>
 
         <p>

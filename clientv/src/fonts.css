@@ -1,0 +1,36 @@
+/* Free fonts (SIL Open Font License), bundled with the app.
+   Sanskrit: Tiro Devanagari Sanskrit. Hindi: Noto Sans Devanagari.
+   English: Inter for text, Lora for headings. */
+
+:root {
+  --font-body: "Inter Variable", "Noto Sans Devanagari Variable", sans-serif;
+  --font-heading: "Lora Variable", "Tiro Devanagari Sanskrit", serif;
+  --font-sanskrit: "Tiro Devanagari Sanskrit", "Noto Sans Devanagari Variable", serif;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+.daily-wisdom h2 {
+  font-family: var(--font-heading);
+}
+
+/* Devanagari verses and Sanskrit names. Tiro has one weight, so no fake bold. */
+[lang="sa"],
+.sanskrit-section p,
+.sanskrit-box p,
+.bookmark-sanskrit p,
+.chapter-sanskrit {
+  font-family: var(--font-sanskrit);
+  font-weight: 400;
+  font-synthesis-weight: none;
+  line-height: 1.8;
+}

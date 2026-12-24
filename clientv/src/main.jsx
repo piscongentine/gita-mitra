@@ -4,6 +4,12 @@ import { BrowserRouter } from "react-router-dom";
 
 import App from "./App";
 import "./index.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/lora";
+import "@fontsource-variable/noto-sans-devanagari";
+import "@fontsource/tiro-devanagari-sanskrit";
+import "./fonts.css";
+import "./theme.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

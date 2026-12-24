@@ -1,3 +1,4 @@
+import Music from "./components/Music";
 import { Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -8,9 +9,17 @@ import Chapters from "./pages/Chapters";
 import ChapterDetails from "./pages/ChapterDetails";
 import Bookmarks from "./pages/Bookmarks";
 import Profile from "./pages/Profile";
+import ChatBot from "./components/ChatBot";
+import Petals from "./components/Petals";
+import useTilt from "./components/useTilt";
 
 function App() {
+  useTilt();
+
   return (
+    <>
+    <Petals />
+      <Music />
     <Routes>
 
       <Route
@@ -54,6 +63,8 @@ function App() {
 />
 
     </Routes>
+    <ChatBot />
+    </>
   );
 }
 

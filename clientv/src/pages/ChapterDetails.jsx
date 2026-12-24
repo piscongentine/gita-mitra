@@ -1,5 +1,12 @@
+import Logo from "../components/Logo";
+import { API_URL } from "../config";
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { ArrowLeft, Bookmark, BookOpen, List, ScrollText } from "lucide-react";
+import Book from "../components/Book";
+import ListenButton from "../components/ListenButton";
+import Recite from "../components/Recite";
+import Related from "../components/Related";
 
 function ChapterDetails() {
   const { chapterNumber } = useParams();
@@ -10,6 +17,9 @@ function ChapterDetails() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [asList, setAsList] = useState(false);
+  const [params] = useSearchParams();
+  const wanted = Number(params.get("verse"));
 
   // =========================
   // BOOKMARK ID
@@ -78,7 +88,7 @@ function ChapterDetails() {
 
         // Fetch chapter
         const chapterResponse = await fetch(
-          `https://gita-mitra-backend.onrender.com/api/chapters/${chapterNumber}`
+          `${API_URL}/api/chapters/${chapterNumber}`
         );
 
         if (!chapterResponse.ok) {
@@ -89,7 +99,7 @@ function ChapterDetails() {
 
         // Fetch shlokas
         const shlokaResponse = await fetch(
-          `https://gita-mitra-backend.onrender.com/api/shlokas/chapter/${chapterNumber}`
+          `${API_URL}/api/shlokas/chapter/${chapterNumber}`
         );
 
         if (!shlokaResponse.ok) {
@@ -97,9 +107,6 @@ function ChapterDetails() {
         }
 
         const shlokaData = await shlokaResponse.json();
-
-        console.log("Chapter:", chapterData);
-        console.log("Shlokas:", shlokaData);
 
         setChapter(chapterData);
         setShlokas(shlokaData);
@@ -148,7 +155,7 @@ function ChapterDetails() {
         <p>{error}</p>
 
         <Link to="/chapters">
-          ← Back to Chapters
+          <ArrowLeft className="ic" /> Back to Chapters
         </Link>
       </div>
     );
@@ -163,7 +170,7 @@ function ChapterDetails() {
         <h2>Chapter not found</h2>
 
         <Link to="/chapters">
-          ← Back to Chapters
+          <ArrowLeft className="ic" /> Back to Chapters
         </Link>
       </div>
     );
@@ -172,6 +179,72 @@ function ChapterDetails() {
   // =========================
   // PAGE
   // =========================
+  const saveButton = (shloka) => {
+    const saved = bookmarkedIds.includes(getBookmarkId(shloka));
+    return (
+      <button type="button" className={`tool${saved ? " saved" : ""}`} onClick={() => toggleBookmark(shloka)} aria-pressed={saved}>
+        <Bookmark className="ic" fill={saved ? "currentColor" : "none"} />
+        {saved ? "Saved" : "Save"}
+      </button>
+    );
+  };
+
+  const meanings = (shloka) =>
+    [
+      ["hindi", "हिन्दी अर्थ", shloka.hindiMeaning],
+      ["english", "English meaning", shloka.englishMeaning],
+      [null, "Explanation", shloka.explanation],
+    ].filter(([, , value]) => value);
+
+  // Two facing pages for each verse: the shloka on the left, its meaning on the right.
+  const bookPages = [
+    <div className="leaf-body" key="cover">
+      <img className="cover-art" src="/art/counsel.webp" alt="" />
+      <span className="verse-mark">Chapter {chapter.chapterNumber}</span>
+      <h2>{chapter.name}</h2>
+      <p lang="sa" className="shloka">{chapter.sanskritName}</p>
+      <p>{chapter.description}</p>
+    </div>,
+    ...shlokas.flatMap((shloka) => [
+      <div className="leaf-body" key={`${shloka._id}-s`}>
+        <span className="verse-mark">Verse {chapter.chapterNumber}.{shloka.verseNumber}</span>
+        <span className="ornament" aria-hidden="true">❖ ❖ ❖</span>
+        <p lang="sa" className="shloka">{shloka.sanskrit}</p>
+        {shloka.transliteration && <p><em>{shloka.transliteration}</em></p>}
+        <div className="tools">
+          <ListenButton id={shloka._id} language="sanskrit" label="Listen" />
+          {saveButton(shloka)}
+        </div>
+        <Recite verse={shloka.sanskrit} />
+      </div>,
+      <div className="leaf-body" key={`${shloka._id}-m`}>
+        {meanings(shloka).map(([, title, value]) => (
+          <div key={title}>
+            <h4>{title}</h4>
+            <p>{value}</p>
+          </div>
+        ))}
+        <div className="tools">
+          {meanings(shloka).filter(([language]) => language).map(([language]) => (
+            <ListenButton key={language} id={shloka._id} language={language} label={language === "hindi" ? "हिन्दी" : "English"} />
+          ))}
+        </div>
+        <Related verseRef={`${shloka.chapterNumber}.${shloka.verseNumber}`} />
+      </div>,
+    ]),
+    <div className="leaf-body" key="end">
+      <h2>॥ इति ॥</h2>
+      <p>End of chapter {chapter.chapterNumber}</p>
+      {chapter.chapterNumber < 18 && (
+        <Link className="tool" to={`/chapters/${chapter.chapterNumber + 1}`}>
+          <BookOpen className="ic" /> Open chapter {chapter.chapterNumber + 1}
+        </Link>
+      )}
+    </div>,
+  ];
+
+  const startAt = Math.max(0, shlokas.findIndex((v) => v.verseNumber === wanted) * 2 + 1);
+
   return (
     <div className="chapter-details-page">
 
@@ -181,7 +254,7 @@ function ChapterDetails() {
       <nav className="chapter-navbar">
 
         <Link to="/" className="chapter-logo">
-          🕉️ GitaMitra
+          <Logo /> GitaMitra
         </Link>
 
         <div className="chapter-nav-links">
@@ -223,7 +296,7 @@ function ChapterDetails() {
           {chapter.name}
         </h1>
 
-        <h3>
+        <h3 lang="sa">
           {chapter.sanskritName}
         </h3>
 
@@ -234,11 +307,7 @@ function ChapterDetails() {
         <div className="chapter-stats">
 
           <span>
-            📖 {chapter.totalVerses} Verses
-          </span>
-
-          <span>
-            🕉️ Bhagavad Gita
+            <BookOpen className="ic" /> {chapter.totalVerses} Verses
           </span>
 
         </div>
@@ -264,9 +333,12 @@ function ChapterDetails() {
 
           </div>
 
-          <span>
-            {shlokas.length} Available
-          </span>
+          {shlokas.length > 0 && (
+            <button type="button" className="tool" onClick={() => setAsList(!asList)}>
+              {asList ? <BookOpen className="ic" /> : <List className="ic" />}
+              {asList ? "Read as a book" : "Read as a list"}
+            </button>
+          )}
 
         </div>
 
@@ -275,7 +347,7 @@ function ChapterDetails() {
           <div className="no-shlokas">
 
             <div>
-              📜
+              <ScrollText className="ic" />
             </div>
 
             <h3>
@@ -289,7 +361,7 @@ function ChapterDetails() {
 
           </div>
 
-        ) : (
+        ) : asList ? (
 
           <div className="shloka-list">
 
@@ -331,7 +403,7 @@ function ChapterDetails() {
                           : "Add Bookmark"
                       }
                     >
-                      {isBookmarked ? "♥" : "♡"}
+                      <Bookmark className="ic" fill={isBookmarked ? "currentColor" : "none"} />
                     </button>
 
                   </div>
@@ -377,7 +449,7 @@ function ChapterDetails() {
                     <div className="meaning-section">
 
                       <h4>
-                        🇮🇳 Hindi Meaning
+                        Hindi Meaning
                       </h4>
 
                       <p>
@@ -394,7 +466,7 @@ function ChapterDetails() {
                     <div className="meaning-section">
 
                       <h4>
-                        🌍 English Meaning
+                        English Meaning
                       </h4>
 
                       <p>
@@ -411,7 +483,7 @@ function ChapterDetails() {
                     <div className="explanation-section">
 
                       <h4>
-                        💡 Explanation
+                        Explanation
                       </h4>
 
                       <p>
@@ -427,6 +499,10 @@ function ChapterDetails() {
 
           </div>
 
+        ) : (
+
+          <Book key={chapter.chapterNumber} pages={bookPages} start={startAt} />
+
         )}
 
       </main>
@@ -437,7 +513,7 @@ function ChapterDetails() {
       <footer className="chapter-details-footer">
 
         <h3>
-          🕉️ GitaMitra
+          <Logo size={30} /> GitaMitra
         </h3>
 
         <p>

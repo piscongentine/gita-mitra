@@ -1,0 +1,26 @@
+#root .gm-logo {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  vertical-align: middle;
+  filter: drop-shadow(0 0 calc(var(--size) / 9) rgba(233, 196, 106, 0.45));
+  animation: gm-breathe 6s ease-in-out infinite;
+}
+
+.gm-logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gm-petals { animation: gm-turn 40s linear infinite; }
+a:hover .gm-petals { animation-duration: 8s; }
+
+@keyframes gm-turn { to { rotate: 360deg; } }
+@keyframes gm-breathe { 50% { scale: 1.04; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-logo, .gm-petals { animation: none !important; }
+}
