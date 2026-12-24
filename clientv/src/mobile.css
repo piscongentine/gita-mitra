@@ -1,0 +1,132 @@
+/* Phone layout. Imported last so it wins over the page styles. */
+
+@media (max-width: 700px) {
+  /* Navigation: one slim row (emblem, then links), scrolls away with the page. */
+  #root :is(.home-nav, .dashboard-nav, .chapters-nav, .chapter-navbar, .bookmarks-navbar, .profile-nav) {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    height: auto;
+    padding: max(4px, env(safe-area-inset-top)) 10px 4px;
+  }
+  /* The emblem stands for the name; the name stays readable to screen readers. */
+  #root nav :is(.logo, .dashboard-logo, .chapters-logo, .chapter-logo, .bookmarks-logo, .profile-logo) { flex: none; gap: 0; padding: 0; font-size: 0; }
+  #root nav .logo span { font-size: 0; }
+  #root nav .gm-logo { width: 34px; height: 34px; }
+  #root :is(.nav-links, .dashboard-nav-links, .chapters-nav-links, .chapter-nav-links, .bookmarks-nav-links, .profile-nav-links) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0;
+    min-width: 0;
+    margin: 0;
+  }
+  #root nav :is(.nav-links, [class$="-nav-links"]) :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 7px;
+    font-size: 13px;
+  }
+  #root nav [class$="-nav-links"] button { min-height: 32px; margin-left: 2px; padding-inline: 10px; }
+  #root nav [class$="-nav-links"] .ic { display: none; }
+
+  /* Home hero: one column, painting edge to edge under the headline. */
+  #root .hero-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    min-height: 0;
+    padding: 28px 16px 36px;
+    text-align: center;
+  }
+  #root .hero-section > * { width: 100%; max-width: 100%; margin-inline: auto; }
+  #root .hero-section h1 { font-size: clamp(36px, 11vw, 52px); line-height: 1.12; }
+  #root .hero-buttons { justify-content: center; }
+  #root .hero-buttons > * { width: min(320px, 100%); justify-content: center; text-align: center; }
+
+  .art { margin: 16px auto; padding: 6px; border-radius: 16px; }
+  .art img { border-radius: 11px; }
+  #root .art figcaption { font-size: 15px; padding: 10px 4px 2px; }
+
+  .seek { padding-left: 14px; gap: 6px; margin-inline: 12px; }
+  #root .seek button { width: 44px; height: 44px; }
+  .dawn-block { padding-inline: 12px; }
+  #root :is(.chips, .tools) :is(button) { min-height: 44px; }
+  .answers { padding-inline: 4px; }
+
+  /* Room at the end of every page so the floating buttons never cover the footer. */
+  #root footer { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 519px) {
+  /* Book: use the whole width and keep controls reachable with a thumb. */
+  #root .book-shelf { padding: 4px 0 14px; }
+  .leaf-body { inset: 8px; padding: 18px 12px; gap: 12px; }
+  #root .leaf h2 { font-size: 23px; }
+  #root .leaf .shloka { font-size: 19px; line-height: 2; }
+  #root .book-controls button { width: 52px; height: 52px; }
+  #root .book-hint { padding-inline: 16px; }
+}
+
+@media (max-width: 700px) {
+  /* Small floating buttons, clear of the home indicator. */
+  #root .chatbot { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  #root .chatbot .chatbot-launcher { width: 46px; height: 46px; box-shadow: 0 0 0 2px var(--ivory), 0 0 0 3px var(--line), 0 6px 16px rgba(43, 32, 86, 0.25); }
+  #root .chatbot .chatbot-launcher .gm-logo { width: 34px; height: 34px; }
+  .chatbot-launcher::before { inset: -6px; }
+  #root .music-toggle { left: max(10px, env(safe-area-inset-left)); bottom: max(13px, env(safe-area-inset-bottom)); width: 40px; height: 40px; }
+  #root footer { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+
+/* Ask Mitra on a phone: a bottom sheet with a slim header. */
+@media (max-width: 519px) {
+  #root .chatbot .chatbot-window {
+    inset: auto 0 0 0;
+    height: 82vh;
+    height: 82dvh;
+    border-top: 1px solid var(--gold);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -12px 40px rgba(36, 26, 77, 0.35);
+  }
+  #root .chatbot .chatbot-header { flex-direction: row; justify-content: center; gap: 8px; min-height: 52px; padding: 8px 50px; }
+  .chatbot-header::before { display: none; }
+  #root .chatbot .chatbot-header .gm-logo { width: 30px; height: 30px; }
+  #root .chatbot .chatbot-header h2 { margin: 0; font-size: 18px; }
+  #root .chatbot .chatbot-header p { display: none; }
+  #root .chatbot .chatbot-icon { bottom: 9px; }
+  #root .chatbot .chatbot-welcome-om { font-size: 30px; }
+  #root .chatbot .chatbot-welcome p { font-size: 15px; }
+  #root .chatbot .chatbot-suggestion { min-height: 38px; padding-block: 6px; font-size: 13px; }
+  #root .chatbot .chatbot-text { font-size: 14px; line-height: 1.6; }
+}
+
+/* Very narrow phones. */
+@media (max-width: 359px) {
+  #root nav :is(.nav-links, [class$="-nav-links"]) :is(a, button) { padding-inline: 5px; font-size: 12px; }
+  #root .leaf .shloka { font-size: 17px; line-height: 1.85; }
+  .leaf-body { gap: 9px; padding: 14px 9px; }
+}
+
+/* Phone on its side: keep the whole book on screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  #root :is(.home-nav, .dashboard-nav, .chapters-nav, .chapter-navbar, .bookmarks-navbar, .profile-nav) { position: relative; padding-block: 4px; }
+  #root .book { max-width: min(100%, max(600px, calc(100vh * 1.4))); }
+  #root .leaf .shloka { font-size: 17px; line-height: 1.8; }
+  #root .leaf p { font-size: 13px; line-height: 1.55; }
+  .leaf-body { inset: 8px; padding: 12px; gap: 8px; }
+}
+
+/* Any touch screen. */
+@media (pointer: coarse) {
+  /* iPhones zoom the page when a focused field is smaller than 16px. */
+  #root :is(input, textarea, select) { font-size: 16px; }
+  #root .tool { min-height: 44px; }
+  #root button, #root a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+}

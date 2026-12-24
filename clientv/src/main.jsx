@@ -10,6 +10,7 @@ import "@fontsource-variable/noto-sans-devanagari";
 import "@fontsource/tiro-devanagari-sanskrit";
 import "./fonts.css";
 import "./theme.css";
+import "./mobile.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

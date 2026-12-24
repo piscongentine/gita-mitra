@@ -74,7 +74,8 @@ async function speech(text) {
 const SPOKEN = { sanskrit: "sanskrit", hindi: "hindiMeaning", english: "englishMeaning" };
 
 // Reads out one verse. Only stored verse text is spoken, so it cannot be used for anything else.
-router.get("/listen/:id/:language", limit(20), async (req, res) => {
+// iPhones fetch audio in several pieces, so this limit is higher than the others.
+router.get("/listen/:id/:language", limit(80), async (req, res) => {
   const field = SPOKEN[req.params.language];
   if (!field || !mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ message: "Unknown verse" });
   try {
